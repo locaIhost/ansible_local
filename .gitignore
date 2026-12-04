@@ -17,3 +17,4 @@ __pycache__/
 results/
 scan
 !group_vars/all/creds.yml
+inventory
