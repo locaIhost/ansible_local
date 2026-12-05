@@ -14,3 +14,4 @@
      - linux_hardening_pam_faillock
      - linux_hardening_login_defs
      - linux_install_auditd
+     - docker_dependencytrack

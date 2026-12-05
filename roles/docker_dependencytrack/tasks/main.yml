@@ -1,0 +1,27 @@
+---
+- name: Ensure grafana data dir
+  ansible.builtin.file:
+    path: "{{ base_docker_dir }}/dependencytrack"
+    state: directory
+    owner: root
+    group: root
+    mode: "{{ base_docker_dac }}"
+
+- name: Transfer dependencytrack docker-compose.yml
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ base_docker_dir }}/dependencytrack/docker-compose.yml"
+    owner: "root"
+    group: "root"
+    mode: '0600'
+
+- name: Pull dependencytrack images
+  community.docker.docker_compose_v2_pull:
+    project_src: "{{ base_docker_dir }}/dependencytrack"
+
+- name: Run docker-compose dependencytrack
+  community.docker.docker_compose_v2:
+    project_src: "{{ base_docker_dir }}/dependencytrack"
+    files: "docker-compose.yml"
+    state: present
+    pull: missing
